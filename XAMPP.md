@@ -15,5 +15,7 @@ Languageはアメリカ,ドイツで選択。(なぜ国旗？)
 とりあえず管理コンソールから、Apacheを起動。
 ![管理コンソール](https://github.com/kanosawa-mk2/Doc/blob/master/XAMPP/xampp1.png)
 
-http://localhost/にアクセスし、XAMPPの画面ででれば成功。
-こりゃ楽だー。
+http://localhost/にアクセスし、XAMPPの画面がでれば成功。こりゃ楽だー。
+
+注意点としては、ポートが被ることがよくあることか。。  
+会社のPCではいろいと被りまくってダメだったorz  
