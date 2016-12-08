@@ -16,3 +16,4 @@ Languageはアメリカ,ドイツで選択。(なぜ国旗？)
 ![管理コンソール](https://github.com/kanosawa-mk2/Doc/blob/master/XAMPP/xampp1.png)
 
 http://localhost/にアクセスし、XAMPPの画面ででれば成功。
+こりゃ楽だー。
