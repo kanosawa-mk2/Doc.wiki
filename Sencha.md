@@ -1,0 +1,1 @@
+https://docs.sencha.com/extjs/6.0.2/guides/core_concepts/memory_management.html
