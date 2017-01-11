@@ -9,3 +9,5 @@ https://visualvm.java.net/troubleshooting.html?Java_VisualVM
 
 ### Qualyzer
 JDK/JRE 1.4と5.0で使用可能なツール
+
+http://news.mynavi.jp/news/2008/07/28/003/
