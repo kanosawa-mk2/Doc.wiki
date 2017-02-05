@@ -10,7 +10,7 @@ XAMPP(ザンプ)とは、PHP開発環境のパックパッケージ
 
 とりあえず`C:\dev\xampp`にインストールしてみた。
 
-Languageはアメリカ,ドイツで選択。(なぜ国旗？)
+Languageはアメリカ,ドイツで選択。
 
 とりあえず管理コンソールから、Apacheを起動。
 ![管理コンソール](https://github.com/kanosawa-mk2/Doc/blob/master/XAMPP/xampp1.png)
