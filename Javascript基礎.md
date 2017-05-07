@@ -1,3 +1,6 @@
+## リンク
+[HTML5,CSS3,Javascript対応状況がわかるサイトまとめ](http://qiita.com/svjunic/items/0087a5d187838d136840)
+
 ## オブジェクトとは
 主役は「モノ」そのもの  
 オブジェクトを利用する演算子 new演算子  
