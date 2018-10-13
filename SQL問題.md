@@ -32,3 +32,5 @@ Oracleの場合、null→0→1→9
 SQL Serverの場合、0→1→9→null
 My SQLの場合、null→0→1→9
 ```
+
+# 以下からは、OracleもしくはSQL Serverで回答
