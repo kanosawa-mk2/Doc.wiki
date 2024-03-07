@@ -30,3 +30,24 @@ SELECT
 FROM 
     YourTableName;
 ```
+
+# カンマ区切りのカラムの中に特定のカラムが含まれるか調べるSQL
+```
+SELECT *
+FROM YourTableName
+WHERE EXISTS (
+    SELECT 1
+    FROM STRING_SPLIT(CommaSeparatedColumn, ',')
+    WHERE RTRIM(LTRIM(value)) IN ('特定の文字列1', '特定の文字列2', '特定の文字列3')
+);
+```
+
+# カンマ区切りのカラムの中に特定のカラムが含まれるか調べるSQL(古いバージョン用)
+```
+SELECT *
+FROM YourTableName
+WHERE ',' + CommaSeparatedColumn + ',' LIKE '%,特定の文字列1,%'
+    OR ',' + CommaSeparatedColumn + ',' LIKE '%,特定の文字列2,%'
+    OR ',' + CommaSeparatedColumn + ',' LIKE '%,特定の文字列3,%';
+SELECT *
+```
