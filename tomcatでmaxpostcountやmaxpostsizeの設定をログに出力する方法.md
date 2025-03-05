@@ -75,37 +75,33 @@ public class TomcatJMXLogger {
         logTomcatConnectorSettings();
     }
 }
-この方法は Tomcat 10 でも動作します。
+
 
 3. Tomcat の server.xml で設定を変更してログ出力
 conf/server.xml の <Connector> 設定を変更して、ログ出力を詳細化することもできます。
 
 xml
-コピーする
-編集する
-<Connector port="8080" protocol="HTTP/1.1"
-           connectionTimeout="20000"
-           enableLookups="true"
-           maxPostSize="2097152"
-           maxPostCount="100"
-           debug="1" />
-Tomcat 10 でもこの設定は有効です。
+
+`<Connector port="8080" protocol="HTTP/1.1"`
+           `connectionTimeout="20000"`
+           `enableLookups="true"`
+           `maxPostSize="2097152"`
+           `maxPostCount="100"`
+           `debug="1" />`
 
 また、conf/logging.properties に以下を追加して、詳細なログを取得できます。
 
-ini
-コピーする
-編集する
-org.apache.catalina.core.StandardService.level = FINE
-org.apache.catalina.connector.level = FINE
+`org.apache.catalina.core.StandardService.level = FINE`
+`org.apache.catalina.connector.level = FINE`
+
+
 4. Tomcat の AccessLogValve を使う
 Tomcat のバルブ（Valve）を使用すると、リクエストごとに maxPostSize や maxPostCount の情報をログに出力できます。
 
 conf/server.xml に以下の Valve を追加：
 
 xml
-コピーする
-編集する
-<Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
-       prefix="post-size-log" suffix=".txt"
-       pattern="%t maxPostSize=%{maxPostSize}r maxPostCount=%{maxPostCount}r"/>
+
+`<Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"`
+       `prefix="post-size-log" suffix=".txt"`
+       `pattern="%t maxPostSize=%{maxPostSize}r maxPostCount=%{maxPostCount}r"/>`
