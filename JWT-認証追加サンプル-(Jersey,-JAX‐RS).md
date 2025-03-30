@@ -1,3 +1,149 @@
+# 🔨 Jersey (JAX-RS) REST API サンプルプロジェクト
+### 1. Maven プロジェクトの作成
+ディレクトリを作成し、以下の構成で pom.xml を配置します。
+
+```
+jersey-api-sample/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/demo/
+│   │   │       ├── HelloApplication.java
+│   │   │       └── HelloResource.java
+│   └── resources/
+│       └── web.xml
+├── pom.xml
+```
+### 2. pom.xml
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>jersey-api-sample</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <jersey.version>3.1.0</jersey.version>
+    </properties>
+
+    <dependencies>
+        <!-- Jersey Core Dependencies -->
+        <dependency>
+            <groupId>org.glassfish.jersey.containers</groupId>
+            <artifactId>jersey-container-servlet</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.glassfish.jersey.inject</groupId>
+            <artifactId>jersey-hk2</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>jersey-api-sample</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+```
+### 3. REST リソースクラス: HelloResource.java
+```
+package com.example.demo;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path("/hello")
+public class HelloResource {
+
+    @GET
+    @Produces(MediaType.TEXT_PLAIN)
+    public String sayHello() {
+        return "Hello, Jersey!";
+    }
+}
+```
+### 4. アプリケーションクラス: HelloApplication.java
+```
+package com.example.demo;
+
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+
+@ApplicationPath("/api")
+public class HelloApplication extends Application {
+}
+```
+### 5. web.xml (必要に応じて src/main/resources/ に配置)
+```
+<web-app xmlns="http://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://jakarta.ee/xml/ns/jakartaee http://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>Jersey API Sample</display-name>
+
+    <servlet>
+        <servlet-name>Jersey REST Servlet</servlet-name>
+        <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+        <init-param>
+            <param-name>jakarta.ws.rs.Application</param-name>
+            <param-value>com.example.demo.HelloApplication</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Jersey REST Servlet</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>
+</web-app>
+```
+### 6. ビルドとデプロイ
+このプロジェクトは .war ファイルを生成するよう設定されています。Jetty 9 などのサーバーでデプロイできます。
+
+ビルド:
+```
+mvn clean package
+```
+### 7. 動作確認
+デプロイ後、次の URL にアクセスしてください：
+```
+http://localhost:8080/jersey-api-sample/api/hello
+```
+レスポンス:
+```
+Hello, Jersey!
+```
+## 💡 ポイント
+* @Path はエンドポイントを定義し、@GET はHTTP GETメソッドを指定します。
+* @Produces は返すコンテンツタイプを定義 (text/plain)。
+* @ApplicationPath("/api") はすべてのエンドポイントの基本パスを指定します。
+
+
 # 🔑 JWT 認証追加サンプル (Jersey, JAX-RS)
 
 ## 💡 概要
